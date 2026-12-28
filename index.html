@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analiza I od zera</title>
+<meta name="claude:search" content="Interaktywny kurs Analizy matematycznej I po polsku, od ułamków i funkcji po równania różniczkowe. 21 lekcji z tłumaczeniem, ruchomymi wykresami i zadaniami z rozwiązaniami krok po kroku, trening ze sprawdzaniem odpowiedzi, próbny egzamin, powtórki i wzory. Niebiesko-biały wygląd zeszytu w kratkę z rysunkiem mostu. Inne nazwy: korepetycje z matematyki, calculus course, zbiór zadań.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Gabarito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1330);--ink:light-dark(#131c45,#edf0ff);--mut:light-dark(#505a86,#a9b3df);--blue:light-dark(#1f3fd6,#2743cf);--link:light-dark(#1f3fd6,#9fb2ff);--deep:light-dark(#132a9c,#101d66);--yel:#ffe04a;--red:light-dark(#c9221f,#ff8b84);--ok:light-dark(#0b7a43,#6fdca4);--soft:light-dark(#eef2ff,#161f49);--line:light-dark(#cdd7fa,#2b3770);--grid:light-dark(#e3eafe,#19234f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-weight:800;font-size:clamp(34px,5.4vw,52px)}h2{font-weight:800;font-size:clamp(25px,3.2vw,32px)}h3{font-weight:600;font-size:20px;line-height:1.25}
+p{margin:0 0 .9em}a{color:var(--link)}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,select,input{font:inherit;color:inherit}
+button,.btn{min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:var(--soft);color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+button:hover,.btn:hover{background:var(--line)}
+.main{background:var(--blue);color:#fff}.main:hover{background:var(--deep)}
+.yel{background:var(--yel);color:#131c45}.yel:hover{background:#fff}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 2px #131c45}
+.scroll{overflow-x:auto}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+#top .wrap{display:flex;align-items:center;gap:6px;min-height:56px}
+#top a{color:#fff;text-decoration:none;flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;font-weight:700}
+#top a:hover{background:#ffffff22}#top a[aria-current]{background:var(--yel);color:#131c45}
+#top .logo{font:800 20px Gabarito,sans-serif;padding-left:0}#top .logo:hover{background:none}
+#top nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+#top b{background:var(--yel);color:#131c45;border-radius:9px;font-size:13px;padding:0 7px;margin-left:6px;line-height:19px}
+@media(max-width:560px){#top .wrap{flex-wrap:wrap;gap:0}#top .logo{min-height:40px}#top nav{margin:0 -8px;width:calc(100% + 16px)}#top nav a{padding:0 11px;font-size:15px}html{scroll-padding-top:104px}}
+</style>
+<header id="top"><div class="wrap"><a class="logo" href="#kurs">Analiza I</a>
+<nav aria-label="Działy"><a href="#kurs">Kurs</a><a href="#trening">Trening</a><a href="#egzamin">Egzamin</a><a href="#powtorki">Powtórki<b id="ile" hidden></b></a><a href="#wzory">Wzory</a></nav></div></header>
+
+<style>
+#hero{background:var(--blue) linear-gradient(#ffffff17 1px,transparent 1px) 0 0/24px 24px;color:#fff;position:relative;overflow:hidden}
+#hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffff17 1px,transparent 1px) 0 0/24px 24px}
+#hero .wrap{position:relative;padding-top:clamp(26px,4vw,48px)}
+#hero p{max-width:56ch;font-size:18px;margin:14px 0 18px}
+#hero .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#most{display:block;width:100%;height:clamp(250px,36vw,400px);position:relative;touch-action:pan-y;cursor:ew-resize}
+#odczyt{position:relative;background:var(--deep);padding:10px 0;font-size:16px}
+#odczyt .wrap{padding-top:0;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
+#odczyt b{font:800 22px Gabarito,sans-serif;color:var(--yel);font-variant-numeric:tabular-nums}
+#odczyt label{display:flex;gap:10px;align-items:center;flex:1 1 240px}#odczyt input{flex:1;accent-color:var(--yel);height:44px}
+</style>
+<main id="start">
+<section id="hero"><div class="wrap">
+<h1>Analiza matematyczna I, od ułamków do równań różniczkowych</h1>
+<p>21 lekcji ułożonych według karty przedmiotu na budownictwie PW. Każda ma tłumaczenie od podstaw, ruchome wykresy i zadania rozwiązane krok po kroku.</p>
+<div class="row"><a class="btn yel" id="dalej" href="#rachunki">Zacznij od lekcji 1</a><a class="btn" href="#trening" style="background:#ffffff26;color:#fff">Od razu zadania</a></div>
+</div>
+<svg id="most" role="img" aria-label="Most, po którym jedzie samochód. Żółta prosta to styczna do jezdni w miejscu, gdzie stoi auto."></svg>
+<div id="odczyt"><div class="wrap"><label>Przesuń auto <input type="range" id="auto" min="4" max="96" value="24" step="0.2" aria-label="Położenie auta na moście"></label><span>pochodna f′(x) = <b id="fp">0</b></span><span id="fpt"></span></div></div>
+</section>
+
+<style>
+#plan{padding-block:clamp(28px,4vw,52px)}
+#stan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+#stan label{display:block;font-weight:700;margin-bottom:6px}#stan input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg)}
+.pas{height:14px;border-radius:7px;background:var(--soft);overflow:hidden}.pas i{display:block;height:100%;background:var(--blue);width:0;border-radius:7px}
+.big{font:800 40px/1 Gabarito,sans-serif}
+.mod{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:12px 40px;padding-block:26px;border-top:3px solid var(--ink)}
+.mod p{color:var(--mut);margin:8px 0 0}
+.lek{list-style:none;margin:0;padding:0}
+.lek a{display:grid;grid-template-columns:44px minmax(0,1fr) 104px;gap:12px;align-items:center;min-height:52px;padding:6px 8px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.lek li:last-child a{border:0}.lek a:hover{background:var(--soft)}
+.lek em{font:800 24px Gabarito,sans-serif;color:var(--link);font-style:normal}.lek span{font-weight:700}
+.lek small{font-size:14px;color:var(--mut);text-align:right}.lek .pas{height:6px;margin-top:4px}
+.lek .full em{background:var(--yel);color:#131c45;border-radius:8px;text-align:center}
+@media(max-width:760px){.mod,#stan{grid-template-columns:minmax(0,1fr)}.lek a{grid-template-columns:34px minmax(0,1fr) 84px;padding-inline:0}}
+</style>
+<section id="plan"><div class="wrap">
+<div id="stan"><div><div class="big" id="proc">0 zadań</div><p id="procT" style="margin:6px 0 10px">Postęp zapisuje się sam.</p><div class="pas"><i id="procP"></i></div></div>
+<div><label for="termin">Kiedy masz egzamin albo kolokwium?</label><input type="date" id="termin"><p id="tempo" style="margin:8px 0 0">Wpisz datę, a policzę tempo.</p></div></div>
+<div id="mody"></div>
+</div></section>
+</main>
+
+<style>
+#gl{background:var(--blue);color:#fff;padding-block:clamp(24px,4vw,44px)}#gl p{margin:10px 0 0;max-width:62ch;font-size:18px}#gl a{color:#fff}
+#tr{display:grid;grid-template-columns:minmax(0,720px) minmax(0,260px);gap:28px clamp(28px,5vw,80px);justify-content:space-between;padding-block:30px 60px}
+#bok{position:sticky;top:76px;align-self:start;font-size:15px;max-height:calc(100dvh - 90px);overflow:auto}
+#bok a{display:block;padding:7px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}#bok a:hover{color:var(--link)}#bok h3{margin-bottom:8px}
+@media(max-width:980px){#tr{grid-template-columns:minmax(0,720px)}#bok{display:none}}
+.tx h2{margin:1.7em 0 .6em}.tx>h2:first-child{margin-top:0}.tx h3{margin:1.3em 0 .5em}
+.tx ul,.tx ol{padding-left:1.3em;margin:0 0 1em}.tx li{margin-bottom:.35em}
+mark{background:light-dark(#ffe97a,#6b5c00);color:inherit;padding:0 .15em;border-radius:3px}
+.b{margin:1.2em 0;border-radius:14px;padding:16px 18px;background:var(--soft)}.b>:last-child,.b div>:last-child{margin-bottom:0}
+.b>h3,.b>summary{margin:0 0 .5em;font:600 19px/1.25 Gabarito,sans-serif}.b>summary{cursor:pointer;margin:0;min-height:28px}.b[open]>summary{margin-bottom:.6em}
+.b h3 span,.b summary span{background:var(--blue);color:#fff;border-radius:6px;padding:2px 9px;margin-right:8px;font-size:15px;display:inline-block}
+.def h3 span{background:var(--yel);color:#131c45}
+.uwaga{background:light-dark(#fff0ef,#3a1620)}.uwaga h3 span{background:light-dark(#c9221f,#a51d1f)}
+.prz{background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px;box-shadow:inset 0 0 0 2px var(--line);position:relative}
+.prz h3 span{background:var(--ink);color:var(--bg)}
+.katex{font-size:1.1em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.7em 0}.katex-display>.katex{white-space:nowrap}.rz{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 40px;margin:.5em 0}.rz .katex-display{margin:0;max-width:100%}.katex.dl{display:block;overflow-x:auto;overflow-y:hidden;padding:4px 0;white-space:nowrap}
+.tx table{border-collapse:collapse;width:100%;margin:0 0 1.2em}.tx th,.tx td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;text-align:left;vertical-align:middle}.tx th{border-bottom:2px solid var(--ink)}
+figure{margin:1.4em 0;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);content-visibility:auto;contain-intrinsic-size:auto 440px}
+figure canvas{display:block;width:100%;touch-action:pan-y}
+figure .st{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 16px;background:var(--soft)}
+figure label{display:flex;align-items:center;gap:10px;flex:1 1 210px;font-size:15px}figure input{flex:1;height:44px;accent-color:light-dark(#1f3fd6,#ffe04a)}figure select{min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--bg);padding:4px 8px;flex:1}
+figure output{min-width:3.4em;font-weight:700;font-variant-numeric:tabular-nums}figcaption{padding:10px 16px 14px;font-size:15px;min-height:4.4em}
+.zad{padding:20px 0;border-top:2px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 190px}
+.zad header{display:flex;gap:12px;align-items:baseline;margin-bottom:8px}.zad header b{font:800 24px Gabarito,sans-serif;color:var(--link)}.zad header span{font-size:14px;color:var(--mut)}.zad header i{margin-left:auto;font-style:normal;font-size:14px;font-weight:700;color:var(--ok)}
+.zad .pr{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.zad button{font-size:15px;padding:6px 13px}
+.od{margin-top:12px;border-radius:12px;background:var(--soft);padding:12px 16px}.od>p:last-child,.od .katex-display:last-child{margin-bottom:0}
+.kr{margin:12px 0 0;padding:0;list-style:none;counter-reset:k}.kr li{counter-increment:k;padding:10px 0 10px 38px;position:relative;border-top:1px dashed var(--line)}.kr li::before{content:counter(k);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font:700 14px/26px Gabarito,sans-serif;text-align:center}.kr li>:last-child{margin-bottom:0}.kr p{line-height:2}
+.spr{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.spr input{flex:1 1 200px;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg)}.spr output{flex:1 1 100%;min-height:26px;font-size:15px}
+.tak{color:var(--ok);font-weight:700}.nie{color:var(--red);font-weight:700}
+.qz{padding:16px 0;border-top:1px solid var(--line)}.qz p{font-weight:700}.qz button{display:flex;width:100%;justify-content:flex-start;text-align:left;margin-bottom:8px;font-weight:400}
+.qz button.t{background:light-dark(#c9f2dc,#125c3a)}.qz button.n{background:light-dark(#ffd6d3,#74242a)}
+.nav2{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.typy{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;margin-bottom:12px}.typy button{flex:none;font-size:15px}.typy [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tz{font-size:20px;padding:22px 20px;min-height:120px}
+.wyn{font:800 44px/1 Gabarito,sans-serif}.pkt{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}.pkt button{min-width:44px;padding:6px}.pkt [aria-pressed=true]{background:var(--blue);color:#fff}
+#zegar{position:sticky;top:64px;z-index:2;background:var(--yel);color:#131c45;border-radius:10px;padding:8px 16px;font:800 20px Gabarito,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+@media(max-width:560px){#zegar{top:104px}}
+#stopa{background:var(--deep);color:#fff;padding-block:26px;font-size:15px}#stopa p{margin:0;max-width:75ch}
+</style>
+<main id="w" hidden></main>
+<footer id="stopa"><div class="wrap"><p>Zakres według sylabusa przedmiotu 1120-BU100-IZP-9102 (Analiza matematyczna I, studia niestacjonarne, wersja 2025Z). To pomoc do nauki, a nie oficjalny materiał uczelni: zasady zaliczenia ustala prowadzący.</p></div></footer>
+
+<script>
+{ // most w nagłówku: jezdnia to wykres funkcji, auto stoi na stycznej
+const s=document.getElementById('most'),r=document.getElementById('auto'),fp=document.getElementById('fp'),ft=document.getElementById('fpt');
+let W=0,H=0,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,vis=true,x=24,d=1,last=0,car,tan,pt;
+const f=x=>{const u=(x-50)/50;return .62*(1-u*u)**2+.1};
+const X=x=>x/100*W,Y=y=>H*.8-y*H*.62;
+const draw=()=>{W=s.clientWidth;H=s.clientHeight;if(!W)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let p='';for(let i=-2;i<=102;i++)p+=(p?'L':'M')+X(i).toFixed(1)+' '+Y(f(i)).toFixed(1);
+ const wy=H*.8,L=X(14),R=X(86),top=Y(.52);
+ const arch=t=>{const u=(t-50)/36;return wy-(wy-top)*(1-u*u)};
+ let a='';for(let t=14;t<=86;t+=1)a+=(a?'L':'M')+X(t).toFixed(1)+' '+arch(t).toFixed(1);
+ let h='';for(let t=20;t<=80;t+=5)h+=`M${X(t)} ${Y(f(t))}V${arch(t)}`;
+ let city='';[[2,9,5],[8,16,4],[13,12,6],[20,24,3.5],[25,14,7],[64,13,6],[71,28,3],[75,17,5],[82,11,7],[90,20,4],[95,13,6]].forEach(([q,b,w])=>city+=`<rect x="${X(q)}" y="${wy-b/100*H*1.5}" width="${X(w)}" height="${b/100*H*1.5}"/>`);
+ let wave='';for(let j=0;j<4;j++)for(let i=0;i<7;i++){const a=X(i*15+j*4),b=wy+H*(.05+j*.045);wave+=`M${a} ${b}h${X(5)}`}
+ s.innerHTML=`<g fill="#ffffff1f">${city}</g><rect y="${wy}" width="${W}" height="${H}" fill="#0f2284"/><path d="${wave}" stroke="#ffffff40" stroke-width="2" stroke-linecap="round"/>
+ <path d="${a}" fill="none" stroke="#9db2ff" stroke-width="${Math.max(7,W*.009)}"/><path d="${h}" stroke="#9db2ff" stroke-width="3"/>
+ <path d="M${L-W*.02} ${wy+H*.07}V${Y(f(13))}h${W*.022}V${wy+H*.07}zM${R} ${wy+H*.07}V${Y(f(87))}h${W*.022}V${wy+H*.07}z" fill="#dfe6ff"/>
+ <path d="${p}" fill="none" stroke="#fff" stroke-width="${Math.max(8,W*.011)}"/><path d="${p}" fill="none" stroke="#1f3fd6" stroke-width="1.5" stroke-dasharray="9 9"/>
+ <g id="tan"><path d="M${-W*.24} 0H${W*.24}" stroke="#ffe04a" stroke-width="3" stroke-linecap="round"/></g>
+ <g id="car"><g transform="translate(0 ${-Math.max(8,W*.011)/2}) scale(${W<560?.8:1.1})"><path d="M-30-8v-9q0-3 4-3h6l8-11q2-2 5-2h15q3 0 5 2l8 11h5q5 0 5 5v7z" fill="#ffe04a"/><path d="M-14-20l6-9h7v9zM3-20v-9h5l6 9z" fill="#132a9c"/><circle cx="-16" cy="-7" r="7" fill="#131c45"/><circle cx="17" cy="-7" r="7" fill="#131c45"/><circle cx="-16" cy="-7" r="2.6" fill="#fff"/><circle cx="17" cy="-7" r="2.6" fill="#fff"/></g></g>`;
+ car=s.querySelector('#car');tan=s.querySelector('#tan');put()};
+const put=()=>{if(!car||!W)return;const k=(Y(f(x+.2))-Y(f(x-.2)))/(X(x+.2)-X(x-.2)),t=`translate(${X(x).toFixed(1)} ${Y(f(x)).toFixed(1)}) rotate(${(Math.atan(k)*57.2958).toFixed(2)})`;
+ car.setAttribute('transform',t);tan.setAttribute('transform',t);
+ const v=-k;fp.textContent=v.toFixed(2).replace('.',',').replace('-','−');ft.textContent=Math.abs(v)<.02?'szczyt: styczna jest pozioma':v>0?'droga rośnie, pochodna dodatnia':'droga opada, pochodna ujemna'};
+const tick=t=>{if(!auto||!vis)return;const dt=Math.min(50,t-last);last=t;x+=d*dt*.007;if(x>92)d=-1;if(x<8)d=1;r.value=x;put();requestAnimationFrame(tick)};
+const stop=()=>{auto=false};
+r.addEventListener('input',()=>{stop();x=+r.value;put()});
+s.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'?e.buttons:1){stop();x=Math.max(4,Math.min(96,(e.clientX-s.getBoundingClientRect().left)/W*100));r.value=x;put()}});
+s.addEventListener('pointerdown',e=>{stop();x=Math.max(4,Math.min(96,(e.clientX-s.getBoundingClientRect().left)/W*100));r.value=x;put()});
+const ro=new ResizeObserver(draw);ro.observe(s);
+const io=new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!vis){vis=true;last=performance.now();requestAnimationFrame(tick)}vis=v});io.observe(s);
+draw();last=performance.now();requestAnimationFrame(tick);
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer src="licz.js"></script>
+<script defer src="wykresy.js"></script>
+<script defer src="trening.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>
